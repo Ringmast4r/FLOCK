@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Flock // Surveillance Map: the moving picture</title>
+<style>html, body { margin: 0; background: #000; overflow: hidden; } canvas { display: block; }</style>
+<script type="importmap">{ "imports": { "three": "./vendor/three.module.js" } }</script>
+</head>
+<body>
+<canvas id="hero"></canvas>
+<script>addEventListener('error', e => { document.body.dataset.error = e.message + ' ' + e.filename + ':' + e.lineno; });</script>
+<script type="module" src="./hero.js"></script>
+</body>
+</html>

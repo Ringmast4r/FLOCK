@@ -1,0 +1,9 @@
+What is in this folder makes the pictures of the README.
+
+hero.html, hero.js, type.html and tiles.html draw the top hat, the cameras on their rig and the tiles. They belong to
+Ringmast4r: you may read them and learn from them, but please don't use the drawings for anything else.
+
+data/facts.json and data/facts-run.txt are what facts.py counted in this repository's data. data/screen-*.webp are pictures
+of the map page, taken by capture_screens.py. data/land-2048.png is a land mask made from Natural Earth's 10m countries
+(naturalearthdata.com), which is in the public domain. three.js and the typefaces in vendor/ come with their own licences,
+which are next to them.

@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Flock // Surveillance Map: the type of the moving picture</title>
+<!-- render_hero.py photographs this at 2x on a transparent background. Cinzel Decorative and DM Mono, as on the Ringmast4r pages.
+     The number in the second line is filled in from data/facts.json, which facts.py counts from the map's own tiles. -->
+<style>
+  @font-face { font-family: 'Cinzel Decorative'; font-weight: 700; src: url(vendor/fonts/CinzelDecorative-Bold.ttf); }
+  @font-face { font-family: 'DM Mono'; font-weight: 500; src: url(vendor/fonts/DMMono-Medium.ttf); }
+  html, body { margin: 0; background: transparent; }
+  .box { position: relative; width: 1200px; height: 630px; }
+  .name { position: absolute; left: 0; right: 0; top: 508px; text-align: center; white-space: nowrap;
+    font: 700 46px/1 'Cinzel Decorative', serif; letter-spacing: .045em; color: #fff; text-shadow: 0 0 28px rgba(232,96,184,.80), 0 0 8px rgba(0,0,0,.9), 0 2px 0 rgba(0,0,0,.6); }
+  .name b { font-weight: 700; color: #f590cf; padding: 0 .12em; }
+  .tag { position: absolute; left: 0; right: 0; top: 576px; text-align: center;
+    font: 500 13px/1 'DM Mono', monospace; letter-spacing: .26em; text-transform: uppercase; color: #f2e4ee; text-shadow: 0 0 6px #000, 0 0 14px #000; }
+  .tag i { font-style: normal; color: #f590cf; padding: 0 .5em; }
+</style>
+</head>
+<body>
+<div class="box">
+  <div class="name">Flock<b>//</b>Surveillance Map</div>
+  <div class="tag"><span id="n">336,708</span> cameras<i>&middot;</i>who is watching<i>&middot;</i>who they share with</div>
+</div>
+<script type="module">
+  try { const facts = await (await fetch('data/facts.json')).json(); document.getElementById('n').textContent = facts.cameras.toLocaleString('en-US'); } catch (e) { document.body.dataset.nofacts = '1'; }
+  document.body.dataset.ready = '1';
+</script>
+</body>
+</html>

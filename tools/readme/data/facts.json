@@ -1,0 +1,166 @@
+{
+ "cameras": 336708,
+ "index_says": 336708,
+ "tiles": 512,
+ "tile_zoom": 6,
+ "tile_megabytes": 115.6,
+ "flock": 36619,
+ "alpr": 14695,
+ "other": 285394,
+ "west_of_30w": 86334,
+ "east_of_30w": 250374,
+ "sharing_records": 4253,
+ "sharing_sources": 84,
+ "sharing_links": 113829,
+ "agencies_named": 1556,
+ "most_shared": 968,
+ "with_agency_figures": 5378,
+ "agency_pages": 115,
+ "precinct_shapes": 272,
+ "precinct_cities": 9,
+ "makers": [
+  [
+   "Flock Safety",
+   35304
+  ],
+  [
+   "Motorola Solutions",
+   2212
+  ],
+  [
+   "Flock Group Inc.",
+   1028
+  ],
+  [
+   "Genetec",
+   738
+  ],
+  [
+   "Axis Communications",
+   646
+  ],
+  [
+   "Ubicquia",
+   430
+  ],
+  [
+   "Leonardo",
+   291
+  ],
+  [
+   "Rekor",
+   287
+  ],
+  [
+   "Axis",
+   233
+  ],
+  [
+   "Neology, Inc.",
+   228
+  ]
+ ],
+ "makers_named": 44254,
+ "operators": [
+  [
+   "Flock Safety",
+   2787
+  ],
+  [
+   "California Highway Patrol (CHP)",
+   932
+  ],
+  [
+   "Městská policie Ostrava",
+   814
+  ],
+  [
+   "Chicago Police Department",
+   685
+  ],
+  [
+   "Policia Nacional",
+   579
+  ],
+  [
+   "Lowe's",
+   563
+  ],
+  [
+   "San Diego Police Department",
+   498
+  ],
+  [
+   "Detroit Police Department",
+   489
+  ],
+  [
+   "Большой брат",
+   445
+  ],
+  [
+   "Ville de Montréal",
+   428
+  ]
+ ],
+ "zones": [
+  [
+   "traffic",
+   62871
+  ],
+  [
+   "town",
+   21469
+  ],
+  [
+   "building",
+   13046
+  ],
+  [
+   "parking",
+   10549
+  ],
+  [
+   "entrance",
+   8867
+  ],
+  [
+   "area",
+   8655
+  ],
+  [
+   "street",
+   8553
+  ],
+  [
+   "shop",
+   4396
+  ]
+ ],
+ "shapes": [
+  [
+   "fixed",
+   156034
+  ],
+  [
+   "dome",
+   69318
+  ],
+  [
+   "panning",
+   11385
+  ],
+  [
+   "panorama",
+   256
+  ],
+  [
+   "doorbell",
+   139
+  ],
+  [
+   "door",
+   121
+  ]
+ ]
+}

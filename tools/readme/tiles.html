@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Flock // Surveillance Map: the README tiles</title>
+<!-- One tile for each thing the map does, and the strip at the foot. capture_tiles.py photographs them at 2x on a
+     transparent page. Nothing in the windows is typed here by hand:
+       data/facts.json          every number, counted by facts.py from the map's own tiles
+       data/facts-run.txt       what facts.py printed
+       data/screen-*.webp       the map page itself, photographed by capture_screens.py
+       the index window         the first lines of data/tiles/index.json, handed in by capture_tiles.py -->
+<style>
+  @font-face { font-family: 'Cinzel Decorative'; font-weight: 700; src: url(vendor/fonts/CinzelDecorative-Bold.ttf); }
+  @font-face { font-family: 'DM Mono'; font-weight: 400; src: url(vendor/fonts/DMMono-Regular.ttf); }
+  @font-face { font-family: 'DM Mono'; font-weight: 500; src: url(vendor/fonts/DMMono-Medium.ttf); }
+  :root { --accent: #731B56; --light: #E860B8; --hot: #f590cf; --warm: #ffd596; --ink: #faeef6; --soft: #d0bcc9; }
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 20px; width: 1240px; background: #000; color: var(--ink); font: 400 16px/1.6 'DM Mono', monospace; display: grid; gap: 24px; }
+  .tile { position: relative; width: 1200px; height: 400px; overflow: hidden; border-radius: 26px; border: 1.5px solid rgba(232,96,184,.34);
+    background: radial-gradient(620px 300px at var(--gx, 70%) 74%, rgba(115,27,86,.78), transparent 72%), linear-gradient(180deg, #07040a 0%, #160a13 62%, #07040a 100%); }
+  .tile > canvas, .foot > canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .text { position: absolute; left: 50px; top: 0; bottom: 0; width: 478px; display: flex; flex-direction: column; justify-content: center; z-index: 3; }
+  .flip .text { left: auto; right: 44px; }
+  .no { font-weight: 500; font-size: 14px; line-height: 1; letter-spacing: .20em; color: var(--hot); }
+  .no b { font-weight: 500; color: var(--soft); padding: 0 .15em; }
+  h3 { margin: 16px 0 14px; font: 700 35px/1.10 'Cinzel Decorative', serif; letter-spacing: .01em; color: #fff; text-shadow: 0 0 26px rgba(232,96,184,.70), 0 2px 0 rgba(0,0,0,.5); }
+  p { margin: 0; color: var(--soft); font-size: 15.5px; line-height: 1.58; letter-spacing: -.012em; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+  .chips span { font-weight: 500; font-size: 13px; line-height: 1; padding: 8px 11px; border-radius: 7px; color: #ffe3f4; background: rgba(232,96,184,.13); border: 1px solid rgba(232,96,184,.58); white-space: nowrap; }
+  .stage { position: absolute; right: 22px; top: 0; bottom: 0; width: 640px; perspective: 1500px; perspective-origin: 50% 45%; z-index: 2; }
+  .flip .stage { right: auto; left: 22px; }
+  .win { position: absolute; border-radius: 12px; overflow: hidden; background: #0c0610; transform: rotateX(4deg) rotateY(-11deg);
+    box-shadow: 0 0 0 1.5px rgba(240,150,205,.38), 0 44px 50px -22px #000, 0 0 90px -14px rgba(232,96,184,.62); }
+  .flip .win { transform: rotateX(4deg) rotateY(11deg); }
+  .bar { height: 28px; display: flex; align-items: center; gap: 7px; padding: 0 12px; background: linear-gradient(180deg, #2a1424, #190c16); border-bottom: 1px solid rgba(240,150,205,.20); }
+  .bar i { width: 9px; height: 9px; border-radius: 50%; background: #4a2a40; flex: none; }
+  .bar i:first-child { background: var(--light); box-shadow: 0 0 7px var(--light); }
+  .bar span { margin-left: 8px; font-weight: 500; font-size: 11.5px; line-height: 1; color: #dbaecb; white-space: nowrap; }
+  .win canvas, .win img { display: block; }
+  .win img { width: 100%; }
+  pre { margin: 0; padding: 12px 14px 14px; font: 400 11.2px/1.50 'DM Mono', monospace; color: #f2e4ee; white-space: pre; overflow: hidden; }
+  pre u { text-decoration: none; color: var(--hot); }
+  pre b { font-weight: 500; color: #fff; }
+  pre s { text-decoration: none; color: var(--warm); }
+  pre i { font-style: normal; color: #a88a9c; }
+  .list { padding: 10px 18px 12px; }
+  .list div { display: flex; align-items: baseline; gap: 12px; font-size: 12.2px; line-height: 1.80; white-space: nowrap; border-bottom: 1px solid rgba(240,150,205,.10); }
+  .list div:last-child { border-bottom: 0; }
+  .list span { flex: 1; color: #f2e4ee; overflow: hidden; }
+  .list em { font-style: normal; width: 92px; color: var(--hot); }
+  .list b { font-weight: 500; width: 52px; text-align: right; color: var(--warm); }
+  .list.who div { line-height: 2.06; font-size: 13px; }
+  .list.who span { flex: none; width: 190px; }
+  .list.who u { flex: 1; height: 9px; align-self: center; border-radius: 5px; background: linear-gradient(90deg, var(--c, #ffd596) var(--w), rgba(232,96,184,.12) var(--w)); }
+  .list.who span i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 9px; background: var(--c); box-shadow: 0 0 8px var(--c); }
+  .win::after { content: ""; position: absolute; inset: 0; background: linear-gradient(120deg, rgba(255,255,255,.09), transparent 32%); pointer-events: none; }
+  .foot { position: relative; width: 1200px; height: 190px; overflow: hidden; border-radius: 26px; border: 1.5px solid rgba(232,96,184,.34);
+    background: radial-gradient(520px 170px at 24% 82%, rgba(115,27,86,.85), transparent 72%), linear-gradient(180deg, #07040a 0%, #160a13 70%, #07040a 100%); }
+  .foot img { position: absolute; left: 96px; top: 10px; height: 170px; z-index: 2; }
+  .foot div { position: absolute; left: 430px; right: 40px; top: 0; bottom: 0; z-index: 2; display: flex; flex-direction: column; justify-content: center; }
+  .foot strong { font: 700 32px/1 'Cinzel Decorative', serif; letter-spacing: .03em; color: #fff; text-shadow: 0 0 24px rgba(232,96,184,.80); white-space: nowrap; }
+  .foot strong em { font-style: normal; color: var(--hot); padding: 0 .1em; }
+  .foot small { margin-top: 17px; font-weight: 500; font-size: 13px; line-height: 1; letter-spacing: .15em; text-transform: uppercase; color: var(--soft); white-space: nowrap; }
+  .foot small em { font-style: normal; color: var(--hot); padding: 0 .35em; }
+</style>
+</head>
+<body>
+
+<section class="tile" id="tile-map">
+  <div class="text">
+    <div class="no">01 <b>//</b> the_map</div>
+    <h3>Every camera we could find</h3>
+    <p>One page, one map. It opens on the United States and groups the cameras into counted clusters, so a third of a million points stay readable. Zoom in and the clusters come apart into single cameras.</p>
+    <div class="chips"><span data-n="cameras"> cameras</span><span>worldwide</span><span>one HTML file</span></div>
+  </div>
+  <div class="stage">
+    <div class="win" style="left: 64px; top: 20px; width: 548px"><div class="bar"><i></i><i></i><i></i><span>index.html, as it opens</span></div><img src="data/screen-country.webp" alt=""></div>
+  </div>
+</section>
+
+<section class="tile flip" id="tile-kinds">
+  <div class="text">
+    <div class="no">02 <b>//</b> three_colours</div>
+    <h3>Red, purple, blue</h3>
+    <p>Red, and pulsing, is a camera whose maker is Flock. Purple is any other licence plate reader. Blue is every other surveillance camera. Click a colour in the legend to hide or show it.</p>
+    <div class="chips"><span data-n="flock"> Flock</span><span data-n="alpr"> other ALPR</span><span data-n="other"> other cameras</span></div>
+  </div>
+  <div class="stage">
+    <div class="win" style="left: 28px; top: 20px; width: 548px"><div class="bar"><i></i><i></i><i></i><span>index.html, San Francisco</span></div><img src="data/screen-city.webp" alt=""></div>
+  </div>
+</section>
+
+<section class="tile" id="tile-sharing">
+  <div class="text">
+    <div class="no">03 <b>//</b> who_they_share_with</div>
+    <h3>Click one. See who it tells.</h3>
+    <p>Some agencies publish which other agencies can search their cameras. Click one of those cameras: everything else leaves the map, and a line runs to each agency it shares with.</p>
+    <div class="chips"><span data-n="sharing_records"> cameras with sharing data</span><span data-n="sharing_links"> links</span><span data-n="agencies_named"> agencies</span></div>
+  </div>
+  <div class="stage">
+    <div class="win" style="left: 64px; top: 20px; width: 548px"><div class="bar"><i></i><i></i><i></i><span>index.html, after one click</span></div><img src="data/screen-network.webp" alt=""></div>
+  </div>
+</section>
+
+<section class="tile flip" id="tile-tiles">
+  <div class="text">
+    <div class="no">04 <b>//</b> tiles</div>
+    <h3>It loads what you look at</h3>
+    <p>The cameras are cut into squares of the map. The page reads a short index, then fetches only the squares on screen, and more as you move. No server: the squares are plain files.</p>
+    <div class="chips"><span data-n="tiles"> tiles</span><span id="mb"></span><span>plain JSON</span></div>
+  </div>
+  <div class="stage">
+    <div class="win" style="left: 14px; top: 30px; width: 604px"><div class="bar"><i></i><i></i><i></i><span>data/tiles/index.json</span></div><pre id="index" style="font-size: 11.6px"></pre></div>
+  </div>
+</section>
+
+<section class="tile" id="tile-counted">
+  <div class="text">
+    <div class="no">05 <b>//</b> counted_not_claimed</div>
+    <h3>Counted, not claimed</h3>
+    <p>A script reads the files the map reads and sorts every camera by the rule the map uses. The numbers on this page come from that run, and you can run it again.</p>
+    <div class="chips"><span data-n="cameras"> cameras</span><span data-n="precinct_shapes"> police districts</span><span>standard library only</span></div>
+  </div>
+  <div class="stage">
+    <div class="win" style="left: 22px; top: 22px; width: 604px"><div class="bar"><i></i><i></i><i></i><span>python tools/readme/facts.py</span></div><pre id="run" style="font-size: 11.4px"></pre></div>
+  </div>
+</section>
+
+<section class="tile flip" id="tile-makers">
+  <div class="text">
+    <div class="no">06 <b>//</b> who_made_them</div>
+    <h3>Who made them</h3>
+    <p>Where a camera's record names its maker, the map keeps it. One name leads by a long way, which is how the map got its own. Most records name no maker at all.</p>
+    <div class="chips"><span id="first"></span><span id="named"></span></div>
+  </div>
+  <div class="stage">
+    <div class="win" style="left: 14px; top: 50px; width: 604px"><div class="bar"><i></i><i></i><i></i><span>the eight makers named most often</span></div><div class="list who" id="who"></div></div>
+  </div>
+</section>
+
+<section class="foot" id="foot">
+  <img id="cut" alt="">
+  <div><strong>Flock<em>//</em>Surveillance Map</strong><small>Ringmast4r<em>·</em>know who is watching</small></div>
+</section>
+
+<script type="module">
+  const facts = await (await fetch('data/facts.json')).json(), num = n => n.toLocaleString('en-US');
+  const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+  const rand = a => () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+
+  // the picture behind every tile: the rings of a lens, and lights in the air
+  document.querySelectorAll('.tile, .foot').forEach((tile, k) => {
+    const foot = tile.className === 'foot', W = 1200, H = tile.offsetHeight, c = document.createElement('canvas'), x = c.getContext('2d'), r = rand(90 + k * 7);
+    const gx = foot ? 0.24 : tile.classList.contains('flip') ? 0.30 : 0.70;
+    tile.style.setProperty('--gx', gx * 100 + '%');
+    c.width = W * 2; c.height = H * 2; x.scale(2, 2); tile.prepend(c);
+    for (let i = 0; i < 9; i++) {
+      const s = 0.25 + i * 0.26, a = 0.34 * (1 - i / 9) ** 1.4;
+      x.beginPath(); x.ellipse(W * gx, H * 0.80, 190 * s, 190 * s, 0, 0, Math.PI * 2);
+      x.strokeStyle = `rgba(232,96,184,${a})`; x.lineWidth = 1.4; x.stroke();
+    }
+    for (let i = 0; i < (foot ? 50 : 90); i++) {
+      const px = W * (gx + (r() + r() - 1) * 0.62), py = H * (0.05 + 0.92 * r()), s = 0.6 + 2.2 * r() ** 3, g = x.createRadialGradient(px, py, 0, px, py, s * 3);
+      g.addColorStop(0, `rgba(255,${205 + 40 * r()},240,${0.35 + 0.5 * r()})`); g.addColorStop(0.3, 'rgba(232,96,184,.28)'); g.addColorStop(1, 'rgba(232,96,184,0)'); x.fillStyle = g; x.fillRect(px - 9, py - 9, 18, 18);
+    }
+  });
+
+  // the numbers in the chips
+  for (const chip of document.querySelectorAll('[data-n]')) chip.textContent = num(facts[chip.dataset.n]) + chip.textContent;
+  document.getElementById('mb').textContent = facts.tile_megabytes + ' MB in all';
+  const named = facts.makers_named;
+  document.getElementById('first').textContent = `${facts.makers[0][0]}: ${num(facts.makers[0][1])}`;
+  document.getElementById('named').textContent = `${num(named)} of ${num(facts.cameras)} name a maker`;
+
+  // 04: the index, handed in by capture_tiles.py
+  window.index = text => { document.getElementById('index').innerHTML = esc(text).replace(/("[^"]+")(:)/g, '<u>$1</u>$2').replace(/: (\d+)/g, ': <s>$1</s>'); };
+
+  // 05: what facts.py printed
+  document.getElementById('run').innerHTML = (await (await fetch('data/facts-run.txt')).text()).trimEnd().split('\n')
+    .map(l => esc(l).replace(/^(\s*[\d,]+)(  .*)$/, '<b>$1</b>$2').replace(/^(    \S.*?)(\s+)([\d,]+)$/, '$1$2<s>$3</s>').replace(/^(  maker.*)$/, '<i>$1</i>')).join('\n');
+
+  // 06: the makers named most often
+  const most = facts.makers[0][1];
+  document.getElementById('who').innerHTML = facts.makers.slice(0, 8).map(([name, n]) =>
+    `<div><span>${esc(name)}</span><u style="--w: ${Math.max(0.6, 100 * n / most).toFixed(1)}%"></u><b>${num(n)}</b></div>`).join('');
+
+  // nothing may be cut off: the capture stops when a text is wider or taller than its window
+  window.tooBig = () => [...document.querySelectorAll('pre, .list span')].filter(p => p.scrollWidth > p.clientWidth + 1)
+    .map(p => p.textContent.slice(0, 50) + ': ' + p.scrollWidth + ' > ' + p.clientWidth)
+    .concat([...document.querySelectorAll('.tile .win')].filter(w => w.offsetTop + w.offsetHeight > 392).map(w => w.closest('.tile').id + ': window ends at ' + (w.offsetTop + w.offsetHeight)));
+  document.body.dataset.ready = '1';
+</script>
+</body>
+</html>

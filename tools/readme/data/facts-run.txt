@@ -1,0 +1,18 @@
+ 336,708  cameras in 512 tiles (115.6 MB); the index says 336,708
+  36,619  Flock            red on the map
+  14,695  other ALPR       purple
+ 285,394  other cameras    blue
+
+   4,253  cameras with sharing data, of 84 agencies
+ 113,829  links from those cameras to 1,556 named agencies
+     272  police district shapes, from 9 city files
+
+  maker or brand, where one is given
+    Flock Safety                  35,304
+    Motorola Solutions             2,212
+    Flock Group Inc.               1,028
+    Genetec                          738
+    Axis Communications              646
+    Ubicquia                         430
+    Leonardo                         291
+    Rekor                            287

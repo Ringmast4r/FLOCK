@@ -1,0 +1,10 @@
+The pictures in this folder belong to Ringmast4r.
+
+The top hat, the cameras on their rig, the tiles and the film: you may show them when you write about this project or link to
+it. Please don't use them for anything else, don't change them and don't sell them.
+
+The film and three of the tiles show the map page with its camera data, which is OpenStreetMap's: (c) OpenStreetMap
+contributors, under the Open Database License. The plain map of land and sea behind the cameras in them is drawn from Natural
+Earth (naturalearthdata.com), which is in the public domain.
+
+The two typefaces, Cinzel Decorative and DM Mono, are under the SIL Open Font License (see tools/readme/vendor/fonts).
